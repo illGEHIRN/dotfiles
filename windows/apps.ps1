@@ -1,3 +1,11 @@
 # Install essential apps/programs for windows quickly
 
-winget install Mozilla.Firefox VideoLAN.VLC Valve.Steam
+$apps = @(
+  'Mozilla.Firefox'
+  'VideoLAN.VLC'
+  'Valve.Steam'
+)
+
+foreach ($id in $apps) {
+  Install-WinGetPackage -Id $id -Mode Silent
+}
